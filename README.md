@@ -22,6 +22,27 @@ The house rule: **no finding without evidence.** Every claim gets a confidence l
 `Confirmed`, `Likely`, or `Hypothesis` — and anything a script can verify, a script
 verifies. SEO folklore doesn't make it into the report.
 
+## 🔎 Follow one finding from report to fix
+
+The offline demo gives `demo.example` a score of 28. Where do you start? Look just below the tabs for **Primary H1 is missing**. The evidence is fictional, so you can try the whole report without a site or an API key.
+
+![Sample report for demo.example. The Summary tab recommends adding a clear H1 that describes the page.](docs/images/offline-demo.png)
+
+**Try a report offline.** Download the versioned ZIP under **Assets** on the
+[latest release](https://github.com/BrinShadewater/Shadewater-SEO-Skill/releases/latest).
+Extract it and open a terminal in the folder containing `SKILL.md`. Use Python 3.11+
+and a fresh output folder.
+
+```shell
+python -m pip install requests beautifulsoup4
+python examples/run_demo.py --output ../seo-demo
+```
+
+1. Open `../seo-demo/SEO-REPORT.html`. The **Summary** recommends a heading. In **Findings**, look up `Primary H1 is missing` to see what the audit detected.
+2. In the same folder, open `ACTION-PLAN.md`. The first **Critical** item names `onpage` as the source. If this were a café menu, you could turn its visible title into `<h1>Lunch menu</h1>`.
+3. On the page you changed, check that the title is visible. Run `Array.from(document.querySelectorAll('h1'), h => h.innerText.trim())` in the browser console. For this example, expect `["Lunch menu"]`.
+4. Audit the updated page with fresh evidence. Confirm the finding has cleared in the new action plan. Rerunning the demo always recreates the missing heading.
+
 ## 🔍 What it does
 
 - **Website audits** — full-domain or single-page, findings prioritized by impact and effort
@@ -64,22 +85,10 @@ table lives in [SKILL.md](SKILL.md).
 
 ## 📦 Install
 
-**Try a report offline.** Download the versioned ZIP under **Assets** on the
-[latest release](https://github.com/BrinShadewater/Shadewater-SEO-Skill/releases/latest).
-Extract it and open a terminal in the folder containing `SKILL.md`. Use Python 3.11+
-and a fresh output folder.
-
-```shell
-python -m pip install requests beautifulsoup4
-python examples/run_demo.py --output ../seo-demo
-```
-
-Open `../seo-demo/SEO-REPORT.html`, then look for the missing H1 in `../seo-demo/ACTION-PLAN.md`.
-The example uses invented evidence and writes both agent handoffs. No site, browser
-or API key required.
-
-To install that exact copy for Codex, run `bash install.sh --target codex --source local`
+To install the extracted ZIP for Codex, run `bash install.sh --target codex --source local`
 or `pwsh -NoProfile -File ./install.ps1 --target codex --source local` on Windows.
+The PowerShell installer checks for a command named `python3`. If you only have
+`python` on your path, you can still run the offline demo above.
 For Claude Code, replace `codex` with `claude`. Run the demo outside the extracted
 folder if you want to keep the sample reports out of the installed skill.
 
