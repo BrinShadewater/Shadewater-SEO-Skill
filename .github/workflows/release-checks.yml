@@ -1,0 +1,34 @@
+name: Release checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.11", "3.12"]
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install requests beautifulsoup4
+      - name: Build and extract the tracked files
+        run: |
+          git -c core.autocrlf=false archive --format=zip --prefix=Shadewater-SEO-Skill/ --output=package.zip HEAD
+          python -m zipfile -e package.zip unpacked
+      - name: Check the extracted ZIP
+        run: python unpacked/Shadewater-SEO-Skill/.github/check_package.py
