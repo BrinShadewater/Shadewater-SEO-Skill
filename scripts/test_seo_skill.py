@@ -429,25 +429,37 @@ class SeoSkillTests(unittest.TestCase):
             self.assertFalse(call.kwargs["allow_redirects"], "requests must never follow on its own")
 
     def test_broken_links_treats_external_403_as_blocked(self) -> None:
-        page_response = mock.Mock(status_code=200, text='<a href="https://x.com/brinshadewater">X</a>')
-        blocked_link = {
-            "url": "https://x.com/brinshadewater",
-            "anchor_text": "X",
-            "is_internal": False,
-            "status": 403,
-            "error": None,
-            "redirect": None,
-            "response_time_ms": 120,
-        }
+        # Exercise the redirect-aware transport, extraction and classification
+        # together. Neither DNS nor an HTTP request should escape this fixture.
+        page = broken_links.requests.Response()
+        page.status_code = 200
+        page._content = b'<a href="https://external.example/path">Outside</a>'
+        forbidden = broken_links.requests.Response()
+        forbidden.status_code = 403
 
-        with mock.patch.object(broken_links, "validate_public_url", return_value="https://example.com"), \
-             mock.patch.object(broken_links.requests, "get", return_value=page_response), \
-             mock.patch.object(broken_links, "check_link", return_value=blocked_link):
+        with mock.patch.object(broken_links, "validate_public_url", side_effect=lambda url, **kw: url), \
+             mock.patch.object(broken_links.requests, "request", side_effect=[page, forbidden]) as request:
             result = broken_links.check_broken_links("https://example.com", max_workers=1)
 
+        self.assertIsNone(result["error"])
+        self.assertEqual([call.args for call in request.call_args_list], [
+            ("GET", "https://example.com"), ("HEAD", "https://external.example/path"),
+        ])
         self.assertEqual(result["summary"]["broken"], 0)
         self.assertEqual(result["summary"]["blocked"], 1)
-        self.assertEqual(len(result["blocked"]), 1)
+        self.assertEqual([link["status"] for link in result["blocked"]], [403])
+
+    def test_broken_links_keeps_internal_403_as_broken(self) -> None:
+        page = mock.Mock(status_code=200, text='<a href="/private">Internal</a>')
+        denied = broken_links.requests.Response()
+        denied.status_code = 403
+        with mock.patch.object(broken_links, "validate_public_url", side_effect=lambda url, **kw: url), \
+             mock.patch.object(broken_links.requests, "request", side_effect=[page, denied]):
+            result = broken_links.check_broken_links("https://example.com", max_workers=1)
+
+        self.assertIsNone(result["error"])
+        self.assertEqual(result["summary"]["blocked"], 0)
+        self.assertEqual([link["url"] for link in result["broken"]], ["https://example.com/private"])
 
     def test_maybe_emit_image_handoff_generates_ready_artifact(self) -> None:
         with tempfile.TemporaryDirectory() as tmp_dir:

@@ -8,7 +8,7 @@ description: >
   "referring domains", or "link building".
 ---
 
-<!-- Updated: 2026-07-28 -->
+<!-- Updated: 2026-12-12 -->
 
 # Link Health & Backlink Profile
 
@@ -30,7 +30,9 @@ Crawls up to 50 pages, reports:
 - Nofollow internal links (waste of link equity)
 - Pages with < 3 or > 100 internal links
 
-### 2. Broken Link Detection (`scripts/broken_links.py`)
+### 2. Broken Link Detection ([broken_links.py](../../scripts/broken_links.py))
+
+Look at the page-level `error` before interpreting the summary. External 401 and 403 responses are grouped under `blocked` for manual verification. The same response on an internal link appears in `broken`. Check whether the intended visitor needs to sign in.
 ```bash
 python <SKILL_DIR>/scripts/broken_links.py <url> --json
 ```

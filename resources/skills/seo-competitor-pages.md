@@ -7,7 +7,7 @@ description: >
   "alternatives page", "competitor comparison", or "X vs Y".
 ---
 
-<!-- Updated: 2026-07-28 -->
+<!-- Updated: 2026-12-12 -->
 
 # Competitor Comparison & Alternatives Pages
 
@@ -59,6 +59,8 @@ competitive intent keywords with accurate, structured content.
 ## Schema Markup Recommendations
 
 ### Product Schema with AggregateRating
+
+Only publish ratings collected directly for the item and displayed on the page. [Google’s review rules](https://developers.google.com/search/docs/appearance/structured-data/review-snippet) exclude aggregating scores from other websites. Cite third-party comparisons in the article without importing those stars into markup.
 ```json
 {
   "@context": "https://schema.org",

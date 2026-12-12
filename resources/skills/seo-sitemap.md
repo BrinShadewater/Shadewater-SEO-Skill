@@ -6,7 +6,7 @@ description: >
   "generate sitemap", "sitemap issues", or "XML sitemap".
 ---
 
-<!-- Updated: 2026-09-03 -->
+<!-- Updated: 2026-12-12 -->
 
 # Sitemap Analysis & Generation
 
@@ -16,9 +16,9 @@ Read `resources/references/indexnow.md` before recommending IndexNow, and `resou
 
 ### Validation Checks
 - Valid XML format
-- URL count <50,000 per file (protocol limit)
+- [At most 50,000 URLs and 50 MB uncompressed](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap) per file. Split before either limit is exceeded.
 - All URLs return HTTP 200
-- `<lastmod>` dates are accurate (not all identical)
+- Check optional `<lastmod>` values against significant changes. Multiple pages can legitimately change on the same date.
 - No deprecated tags: `<priority>` and `<changefreq>` are ignored by Google
 - Sitemap referenced in robots.txt
 - Compare crawled pages vs sitemap — flag missing pages
@@ -39,7 +39,7 @@ Read `resources/references/indexnow.md` before recommending IndexNow, and `resou
 | Non-200 URLs | High | Remove or fix broken URLs |
 | Noindexed URLs included | High | Remove from sitemap |
 | Redirected URLs included | Medium | Update to final URLs |
-| All identical lastmod | Low | Use actual modification dates |
+| All identical lastmod | Review | Compare with dated edits before flagging |
 | Priority/changefreq used | Info | Can remove (ignored by Google) |
 | No IndexNow workflow on frequently updated Bing/Yandex-targeted site | Info/Medium | Add IndexNow for changed URLs only |
 

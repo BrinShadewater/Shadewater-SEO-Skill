@@ -118,8 +118,7 @@ The freshness lint is the reason this skill doesn't quietly rot: every reference
 carries an `Updated:` tag and gets flagged at 90 days. Stale SEO advice is worse than
 no SEO advice.
 
-CI runs the regression tests and the doctor on every pull request and push to `main`,
-and reports the freshness lint alongside them.
+[CI](.github/workflows/ci.yml) runs the regression suite, environment doctor and freshness check. Read the [doctor](scripts/doctor.py) output for individual probe failures, which it reports even when it exits successfully. A stale reference can fail the job even when the tests pass. Check its claims against the source before changing its review date.
 
 ## ⚖️ Rules the audits enforce
 

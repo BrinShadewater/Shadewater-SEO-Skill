@@ -1,4 +1,4 @@
-<!-- Updated: 2026-07-28 -->
+<!-- Updated: 2026-12-12 -->
 # Technical Article & Tutorial SEO Strategy Template
 
 ## Content Structure & Best Practices
@@ -23,7 +23,7 @@
 ## Keyword Optimization Strategy
 
 - **Technical Precision**: Use precise terminology. The primary keyword is often a specific error code, tool name + action, or concept.
-- **Long-tail Keywords**: Target specific 'How to' queries (e.g., 'how to configure lateral movement cobalt strike').
+- **Long-tail Keywords**: Target specific 'How to' queries (e.g., 'how to configure automatic backups').
 - **FAQs**: Use "People Also Ask" questions as H2 or H3 headings.
 
 ## E-E-A-T (Experience, Expertise, Authoritativeness, Trustworthiness)
@@ -31,28 +31,15 @@
 - **Expertise**: Author must demonstrate deep technical knowledge. GitHub links or certifications in bio help.
 - **Experience**: Show real-world examples, not just theoretical concepts. Include snippets of actual logs or outputs.
 
-## Required Schema Markup
+## Optional article markup
 
-Use `TechArticle` or `HowTo` schema depending on the format.
+Use [Article or BlogPosting](https://developers.google.com/search/docs/appearance/structured-data/article) when it fits the tutorial. Include the actual author, headline and time of the last substantive revision. Keep numbered steps and expected results visible in the article. HowTo has no current [Google rich result](https://developers.google.com/search/docs/appearance/structured-data/search-gallery).
 
-### HowTo Schema Example
 ```json
 {
-  "@context": "https://schema.org/",
-  "@type": "HowTo",
-  "name": "How to do X",
-  "description": "Learn how to accomplish X using tool Y.",
-  "step": [
-    {
-      "@type": "HowToStep",
-      "text": "First, install the tool...",
-      "name": "Installation"
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Next, run the configuration command...",
-      "name": "Configuration"
-    }
-  ]
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to configure automatic backups",
+  "author": {"@type": "Person", "name": "Example Author"}
 }
 ```

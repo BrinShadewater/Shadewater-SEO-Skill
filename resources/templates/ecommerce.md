@@ -1,4 +1,4 @@
-<!-- Updated: 2026-09-03 -->
+<!-- Updated: 2026-12-12 -->
 # E-commerce SEO Strategy Template
 
 ## Industry Characteristics
@@ -52,11 +52,13 @@
 | Brand Page | Brand, Organization |
 | Blog | Article, BlogPosting |
 
-### Additional E-commerce Schema (2025)
+### Product eligibility
+
+Check [merchant listings and product snippets separately](https://developers.google.com/search/docs/appearance/structured-data/product). If a page compares items without selling them, evaluate snippet eligibility. For a checkout page, verify the current price and availability against the offer.
 
 - **ProductGroup**: Use for products with variants (size, color). Wraps individual Product entries with `variesBy` and `hasVariant` properties. See `schema/templates.json`.
 - **Certification**: For product certifications (Energy Star, safety, organic). Replaced EnergyConsumptionDetails (April 2025). Use `hasCertification` on Product.
-- **OfferShippingDetails**: Include shipping rate, handling time, and transit time. Critical for Merchant Center eligibility.
+- **OfferShippingDetails**: Include shipping rate, handling time, and transit time. Check the target market and merchant account settings before flagging omissions.
 
 > **Google Merchant Center Free Listings:** Products can appear in Google Shopping for free. Ensure Product structured data is in the initial server-rendered HTML (not JavaScript-injected) with required properties: `name`, `image`, `price`, `priceCurrency`, `availability`.
 

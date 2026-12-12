@@ -7,7 +7,7 @@ description: >
   or "website health check".
 ---
 
-<!-- Updated: 2026-07-28 -->
+<!-- Updated: 2026-12-12 -->
 
 # Full Website SEO Audit
 
@@ -27,9 +27,7 @@ Apply `resources/references/llm-audit-rubric.md` for evidence standards, confide
    - `seo-sitemap` — structure analysis, quality gates, missing pages
    - `seo-performance` — LCP, INP, CLS measurements
    - `seo-visual` — screenshots, mobile testing, above-fold analysis
-4. **LLM analysis** — Apply `llm-audit-rubric.md`, score each category using chain-of-thought. Combine LLM reasoning with script evidence. If a script failed, the LLM still covers that area using its own analysis (confidence: `Likely` instead of `Confirmed`).
-   - For client-rendered sites, verify the raw HTML has a crawlable shell with an H1, short readable copy, internal links, canonical/social tags, hreflang, and schema.
-   - If broken-link checks report external 401/403 on social or profile domains, downgrade them to manual verification unless you also confirm a user-facing failure.
+4. **Evidence review** — Apply [the audit rubric](../references/llm-audit-rubric.md). Cite the observed evidence and explain each score briefly. If a script failed, use independent evidence or mark that check unknown. Do not score a missing measurement as a failed page.
 5. **Score** — aggregate into SEO Health Score (0-100)
 6. **Report** — generate prioritized action plan
 

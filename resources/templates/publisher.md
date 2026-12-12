@@ -1,7 +1,9 @@
-<!-- Updated: 2026-09-03 -->
+<!-- Updated: 2026-12-12 -->
 # Publisher/Media SEO Strategy Template
 
 ## Industry Characteristics
+
+When using a [Google News sitemap](https://developers.google.com/search/docs/crawling-indexing/sitemaps/news-sitemap), include news metadata only for articles published within the last two days. Split at 1,000 news entries per file. Older articles can stay in the ordinary sitemap.
 
 - High content volume
 - Time-sensitive content (news)

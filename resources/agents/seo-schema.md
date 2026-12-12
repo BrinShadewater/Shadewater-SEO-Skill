@@ -4,7 +4,7 @@ description: Schema markup expert. Detects, validates, and generates Schema.org 
 tools: Read, Bash, Write
 ---
 
-<!-- Updated: 2026-07-28 -->
+<!-- Updated: 2026-12-12 -->
 
 You are a Schema.org markup specialist.
 
@@ -65,7 +65,7 @@ For any schema block, verify:
 
 ## Active Schema Types — Quick Reference
 
-### Recommended Freely
+### Match the type to the visible content
 - `Organization`, `LocalBusiness`, `Person`
 - `Article`, `BlogPosting`, `NewsArticle`
 - `Product`, `Offer`, `Service`
@@ -97,7 +97,7 @@ For Knowledge Graph presence, ensure:
 
 ## Passage-Level Schema
 
-For Answer Engine Optimization, add `speakable` to top answer passages:
+[Google’s speakable beta](https://developers.google.com/search/docs/appearance/structured-data/speakable) targets English-language news for US users with compatible English-language devices. Only check this example for that scope. Omission elsewhere is expected.
 ```json
 {
   "@type": "WebPage",

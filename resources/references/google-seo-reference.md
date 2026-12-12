@@ -1,4 +1,4 @@
-<!-- Updated: 2026-09-03 -->
+<!-- Updated: 2026-12-12 -->
 # Google SEO Quick Reference
 
 Primary source checked: https://developers.google.com/search/docs/fundamentals/seo-starter-guide
@@ -11,7 +11,7 @@ see Official Documentation Links at the bottom for full details.
 
 ## How Google Search Works
 
-Google Search operates in three stages: **Crawling** (Googlebot discovers pages by following links and reading sitemaps), **Indexing** (Google processes and stores page content, metadata, and signals in its search index), and **Serving** (when a user searches, Google's algorithms rank indexed pages by relevance, quality, and usability to return the most useful results). Pages must be crawlable and indexable to appear in search results.
+Google Search operates in three stages: **Crawling** (Googlebot discovers pages by following links and reading sitemaps), **Indexing** (Google processes and stores page content, metadata, and signals in its search index), and **Serving** (when a user searches, Google's algorithms rank indexed pages by relevance, quality, and usability to return the most useful results). Allow crawling so Google can read page-level directives. [A robots.txt block](https://developers.google.com/search/docs/crawling-indexing/robots/intro) can leave the URL indexed without its page content.
 
 ---
 
@@ -101,7 +101,9 @@ Measured at the 75th percentile of real user data (field data).
 - Do not mark up content that is misleading or hidden from users
 - Keep schema current — update when page content changes
 
-### Deprecated/Retired Types (per the Search Central changelog, checked 2026-09-03)
+### Retired Google features
+
+Check the [current gallery](https://developers.google.com/search/docs/appearance/structured-data/search-gallery) before recommending a rich result. Course lists and Dataset Search have distinct eligibility criteria.
 - **FAQ**: Restricted to government/health sites from August 2023; **no longer shown at all since May 7, 2026**, and the documentation has since been removed. Never recommend FAQPage markup for rich results.
 - **HowTo**: Rich results removed, documentation removed September 14, 2023
 - **SpecialAnnouncement**: Deprecated from July 31, 2025; documentation removed September 9, 2025

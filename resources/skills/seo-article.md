@@ -8,7 +8,7 @@ description: >
   post".
 ---
 
-<!-- Updated: 2026-07-28 -->
+<!-- Updated: 2026-12-12 -->
 
 # SEO Sub-Skill: Article Analysis
 
@@ -21,7 +21,7 @@ Apply `resources/references/llm-audit-rubric.md` for evidence standards, confide
 ## Process
 
 ### 1. Data Extraction
-Run the article extraction script to fetch the page, parse the content structure (title, meta, headings, paragraphs, images), and perform initial keyword extraction (TF-IDF) alongside LSI keyword discovery (via Google Autocomplete).
+[The extractor](../../scripts/article_seo.py) counts words and phrases on the page. Treat autocomplete suggestions as research prompts. A single page provides no reference corpus for TF-IDF.
 
 ```bash
 python <SKILL_DIR>/scripts/article_seo.py <url> --keyword "<optional_target_keyword>" --json
@@ -32,8 +32,8 @@ Feed the JSON output from the extractor into your context.
 
 Act as an expert SEO Editor and analyze the extracted data to provide:
 1. **Title Tag & Meta Description Optimization**: Suggest high-CTR, keyword-optimized replacements if the current ones are missing or suboptimal.
-2. **Context-Aware Content Enrichment**: Identify specific paragraphs where LSI (Latent Semantic Indexing) keywords can be injected naturally to build topical depth—always avoiding keyword stuffing. Provide the exact "Current Paragraph" and the "Suggested Replacement".
-3. **Image SEO**: Suggest descriptive, keyword-aware alt text for any images missing the `alt` attribute.
+2. **Content gaps**: Identify a specific unanswered reader question. Show the original paragraph and a supported replacement. Avoid adding keywords for their own sake.
+3. **Image SEO**: [Check the image purpose](https://www.w3.org/WAI/tutorials/images/decision-tree/) before suggesting an alternative. Keep an empty alt attribute for a purely decorative image.
 
 ### 3. Reporting
 Format your generated SEO recommendations clearly using Markdown, ensuring the user receives actionable, copy-pasteable "before and after" examples.

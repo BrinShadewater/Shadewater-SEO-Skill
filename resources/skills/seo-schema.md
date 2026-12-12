@@ -6,7 +6,7 @@ description: >
   "JSON-LD", or "markup".
 ---
 
-<!-- Updated: 2026-07-28 -->
+<!-- Updated: 2026-12-12 -->
 
 # Schema Markup Analysis & Generation
 
@@ -30,17 +30,19 @@ description: >
   - Invalid date formats
 - Flag deprecated types (see below)
 
-## Schema Type Status (as of July 2026)
+## Choosing a type
+
+Separate vocabulary validity from [Google feature eligibility](https://developers.google.com/search/docs/appearance/structured-data/search-gallery). Match the visible content and the required properties for the intended feature. For a dataset landing page, check [Dataset Search](https://developers.google.com/search/docs/appearance/structured-data/dataset).
 
 Read `references/schema-types.md` for the full list. Key rules:
 
-### ACTIVE — recommend freely:
+### Common types
 Organization, LocalBusiness, SoftwareApplication, WebApplication, Product (with Certification markup as of April 2025), ProductGroup, Offer, Service, Article, BlogPosting, NewsArticle, Review, AggregateRating, BreadcrumbList, WebSite, WebPage, Person, ProfilePage, ContactPage, VideoObject, ImageObject, Event, JobPosting, Course, DiscussionForumPosting
 
-### VIDEO & SPECIALIZED — recommend freely:
+### Video and specialised types
 BroadcastEvent, Clip, SeekToAction, SoftwareSourceCode
 
-See `schema/templates.json` for ready-to-use JSON-LD templates for these types.
+Adapt the [JSON-LD examples](../schema/templates.json) to the visible page and verify the resulting properties.
 
 > **JSON-LD and JavaScript rendering:** Per Google's December 2025 JS SEO guidance, structured data injected via JavaScript may face delayed processing. For time-sensitive markup (especially Product, Offer), include JSON-LD in the initial server-rendered HTML.
 
@@ -52,8 +54,6 @@ See `schema/templates.json` for ready-to-use JSON-LD templates for these types.
 - **ClaimReview**: Retired from rich results June 2025
 - **VehicleListing**: Retired from rich results June 2025
 - **Practice Problem**: Retired from rich results late 2025
-- **Dataset**: Retired from rich results late 2025
-- **Book Actions**: Deprecated then reversed — still functional as of Feb 2026 (historical note)
 
 ## Generation
 

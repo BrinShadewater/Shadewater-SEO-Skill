@@ -1,10 +1,10 @@
-<!-- Updated: 2026-07-28 -->
+<!-- Updated: 2026-12-12 -->
 # Blog Post SEO Strategy Template
 
 ## Content Structure & Best Practices
 
 ### Essential Elements
-- **Title Tag**: 50-60 characters, front-load main keyword, include numbers/brackets (e.g., "[2026 Guide]")
+- **Title tag**: Name the subject and distinguish this post from others. [Google fits the title to the device](https://developers.google.com/search/docs/appearance/title-link). Include a year only when the post is genuinely current for that year.
 - **Meta Description**: 140-160 characters, natural language, clear value proposition
 - **H1 Heading**: Only ONE per page, closely matching title tag
 - **Introduction**: Hook the reader, state the problem, explain what they will learn (include primary keyword in first 100 words)
@@ -30,7 +30,7 @@
    - H1 heading
    - First 100 words
    - 1-2 times in H2s
-   - Natural distribution in body (1-2% density)
+   - Natural language that answers the reader’s question
 
 2. **LSI / Secondary Keywords**:
    - Include in H2/H3 subheadings
@@ -44,9 +44,9 @@
 - Date published and Date modified clearly visible
 - Cite sources and link to data
 
-## Required Schema Markup
+## Optional article markup
 
-Use `BlogPosting` or `Article` schema.
+Use [BlogPosting or Article](https://developers.google.com/search/docs/appearance/structured-data/article) when the properties match the visible post.
 
 ```json
 {

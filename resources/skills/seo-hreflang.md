@@ -7,7 +7,7 @@ description: >
   "international SEO", "multi-language", "multi-region", or "language tags".
 ---
 
-<!-- Updated: 2026-07-28 -->
+<!-- Updated: 2026-12-12 -->
 
 # Hreflang & International SEO
 
@@ -20,7 +20,7 @@ XML sitemap implementations.
 ### 1. Self-Referencing Tags
 - Every page must include an hreflang tag pointing to itself
 - The self-referencing URL must exactly match the page's canonical URL
-- Missing self-referencing tags cause Google to ignore the entire hreflang set
+- Check reciprocal pairs against [Google’s guidance](https://developers.google.com/search/docs/specialty/international/localized-versions). A missing link in one pair does not invalidate every other pair.
 
 ### 2. Return Tags
 - If page A links to page B with hreflang, page B must link back to page A
@@ -29,7 +29,7 @@ XML sitemap implementations.
 - Check all language versions reference each other (full mesh)
 
 ### 3. x-default Tag
-- Required: designates the fallback page for unmatched languages/regions
+- Optional fallback for unmatched languages or regions
 - Typically points to the language selector page or English version
 - Only one x-default per set of alternates
 - Must also have return tags from all other language versions
@@ -72,7 +72,7 @@ XML sitemap implementations.
 |-------|----------|-----|
 | Missing self-referencing tag | Critical | Add hreflang pointing to same page URL |
 | Missing return tags (A→B but no B→A) | Critical | Add matching return tags on all alternates |
-| Missing x-default | High | Add x-default pointing to fallback/selector page |
+| Missing x-default | Info | Suggest a fallback when there is a suitable selector or default page |
 | Invalid language code (e.g., `eng`) | High | Use ISO 639-1 two-letter codes |
 | Invalid region code (e.g., `en-uk`) | High | Use ISO 3166-1 Alpha-2 codes |
 | Hreflang on non-canonical URL | High | Move hreflang to canonical URL only |
@@ -126,7 +126,7 @@ See Hreflang Sitemap Generation section below.
 3. **Validate language codes**: Verify all codes against ISO 639-1 and ISO 3166-1
 4. **Generate tags**: Create hreflang tags for each page including self-referencing
 5. **Verify return tags**: Confirm all relationships are bidirectional
-6. **Add x-default**: Set fallback for each page set
+6. **Consider x-default** for unmatched visitors.
 7. **Output**: Generate implementation code (HTML, HTTP headers, or sitemap XML)
 
 ## Hreflang Sitemap Generation

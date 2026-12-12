@@ -1,4 +1,4 @@
-<!-- Updated: 2026-07-28 -->
+<!-- Updated: 2026-12-12 -->
 # GitHub API Ops Guide (SEO Automation)
 
 Operational guidance for API-backed repository SEO scripts.
@@ -19,8 +19,8 @@ Fallback behavior:
 
 - Fine-grained PAT scoped to target repository.
 - Minimum required permissions:
-  - Repository metadata read (and write only when applying metadata changes).
-  - Traffic read (`read:traffic`) for views/clones/referrers endpoints.
+  - Read access to metadata for basic repository details.
+  - [Administration read](https://docs.github.com/en/rest/metrics/traffic) for fine-grained tokens accessing repository traffic. Keep metadata edits in a separate, explicitly authorised workflow.
 
 For org-wide automation, use a GitHub App with least-privilege permissions.
 
@@ -45,10 +45,7 @@ Typical endpoints:
   - `X-RateLimit-Limit`
   - `X-RateLimit-Remaining`
   - `X-RateLimit-Reset`
-- On 429 or exhausted 403:
-  - exponential backoff with jitter.
-  - bounded retry count.
-  - exit gracefully with partial output.
+- When rate limited, respect `Retry-After` and wait until `X-RateLimit-Reset` if no requests remain. Use [GitHub’s bounded retry guidance](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api) for secondary limits. A permission denial needs an access check instead of repeated requests.
 
 ## Security Rules
 

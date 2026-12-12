@@ -1,10 +1,12 @@
-<!-- Updated: 2026-07-28 -->
+<!-- Updated: 2026-12-12 -->
 
 # Content Quality Gates
 
-## Minimum Word Counts by Page Type
+## Editorial planning ranges
 
-| Page Type | Min Words | Unique Content % | Notes |
+The counts and location-page review thresholds in this guide are internal prompts for manual review. [Google specifies no preferred word count](https://developers.google.com/search/docs/fundamentals/creating-helpful-content). Judge a page by whether it answers the question and offers something useful beyond the template.
+
+| Page Type | Example length | Unique Content % | Notes |
 |-----------|-----------|-----------------|-------|
 | Homepage | 500 | 100% | Must clearly communicate value proposition |
 | Service / Feature Page | 800 | 100% | Detailed explanation of offering |
@@ -68,12 +70,13 @@ Google's doorway page algorithm penalizes programmatic location pages with thin/
 
 ---
 
-## Title Tag Requirements
+## Title editing guide
+
+[Title links](https://developers.google.com/search/docs/appearance/title-link) and [snippets](https://developers.google.com/search/docs/appearance/snippet) vary with available space. Treat the lengths below as rough drafting ranges, never automatic failures.
 
 | Aspect | Requirement |
 |--------|-------------|
-| Minimum length | 30 characters |
-| Maximum length | 60 characters (Google truncates ~60) |
+| Draft range | 30–60 characters |
 | Primary keyword | Near the beginning |
 | Brand name | At end (if included) |
 | Uniqueness | Each page must have unique title |
@@ -90,12 +93,11 @@ Google's doorway page algorithm penalizes programmatic location pages with thin/
 
 ---
 
-## Meta Description Requirements
+## Meta description editing guide
 
 | Aspect | Requirement |
 |--------|-------------|
-| Minimum length | 120 characters |
-| Maximum length | 160 characters (Google truncates ~155-160) |
+| Draft range | 120–160 characters |
 | Call-to-action | Include compelling CTA |
 | Primary keyword | Include naturally |
 | Uniqueness | Each page must have unique description |
@@ -107,7 +109,7 @@ Google's doorway page algorithm penalizes programmatic location pages with thin/
 | Aspect | Requirement |
 |--------|-------------|
 | Required on | All non-decorative images |
-| Length | 10-125 characters |
+| Length | As brief as the purpose allows. Explain complex figures in adjacent text. |
 | Content | Describe the image content, not "image" or filename |
 | Keywords | Include naturally where relevant |
 | Decorative images | Use `alt=""` or `role="presentation"` |

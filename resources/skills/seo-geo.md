@@ -10,7 +10,7 @@ description: >
   "ChatGPT search", or "AI visibility".
 ---
 
-<!-- Updated: 2026-07-28 -->
+<!-- Updated: 2026-12-12 -->
 
 # AI Search / GEO Optimization
 
@@ -127,17 +127,18 @@ Check `robots.txt` for these AI crawlers:
 
 | Crawler | Owner | Purpose |
 |---------|-------|---------|
-| GPTBot | OpenAI | ChatGPT web search |
+| GPTBot | OpenAI | Potential model training |
 | OAI-SearchBot | OpenAI | OpenAI search features |
 | ChatGPT-User | OpenAI | ChatGPT browsing |
-| ClaudeBot | Anthropic | Claude web features |
+| ClaudeBot | Anthropic | Potential model training |
+| Claude-SearchBot | Anthropic | Search result quality |
+| Claude-User | Anthropic | User-initiated requests |
 | PerplexityBot | Perplexity | Perplexity AI search |
 | CCBot | Common Crawl | Training data (often blocked) |
-| anthropic-ai | Anthropic | Claude training |
 | Bytespider | ByteDance | TikTok/Douyin AI |
 | cohere-ai | Cohere | Cohere models |
 
-**Recommendation:** Allow GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot for AI search visibility. Block CCBot and training crawlers if desired.
+Separate search access from training choices. Check [OpenAI’s crawler roles](https://platform.openai.com/docs/bots) and [Anthropic’s crawler roles](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler) against the publisher’s policy. A training opt-out alone does not demonstrate a search visibility problem.
 
 ---
 
@@ -220,29 +221,9 @@ Use passage-level checks to improve clarity and usefulness. Do not treat fixed w
 2. **Readable passage length**: keep sections concise enough to answer one user intent without forcing arbitrary word counts
 3. **Question-answer structure**: Use question-phrased H2/H3 followed by a direct answer in the first sentence
 4. **No pronoun-heavy openings**: Start sections with the full subject, not "It" or "This" referring to previous sections
-5. **Speakable schema**: Add `speakable` CSS selectors for your top answer passages
+5. **Voice playback**: Consider [speakable](https://developers.google.com/search/docs/appearance/structured-data/speakable) only for eligible English-language news delivered on supported US devices.
 
-### Speakable Schema Implementation
-
-```json
-{
-  "@type": "WebPage",
-  "speakable": {
-    "@type": "SpeakableSpecification",
-    "cssSelector": [".answer-block", "#key-definition", ".summary-paragraph"]
-  }
-}
-```
-
-### Passage vs Full-Page Ranking
-
-| Scenario | Google Behavior |
-|----------|----------------|
-| Strong overall page, weak section | Full page ranks |
-| Weak overall page, one excellent section | That **passage** can rank for specific queries |
-| Long FAQ page with 20 questions | Individual Q&A passages rank independently |
-
----
+[Google’s AI guidance](https://developers.google.com/search/docs/appearance/ai-features) explains how its systems understand a relevant portion of a page. A heading or answer block cannot guarantee an independent ranking.
 
 ## Quick Wins
 

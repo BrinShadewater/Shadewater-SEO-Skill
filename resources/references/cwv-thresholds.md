@@ -1,4 +1,4 @@
-<!-- Updated: 2026-07-28 -->
+<!-- Updated: 2026-12-12 -->
 # Core Web Vitals Thresholds
 
 Source checked: https://developers.google.com/search/docs/appearance/core-web-vitals
@@ -16,10 +16,7 @@ Source checked: https://developers.google.com/search/docs/appearance/core-web-vi
 - Evaluation uses the **75th percentile** of real user data (field data from CrUX).
 - Google assesses at the **page level** and the **origin level**.
 - Good Core Web Vitals improve user experience and can support Search performance, but do not override relevance, quality, or intent match.
-- **Thresholds unchanged since original definitions** — confirmed still current as of July 2026. Ignore claims of "tightened thresholds" from SEO blogs.
-- Avoid attributing ranking changes to Core Web Vitals without Search Console, CrUX, or other measured evidence.
-- **Unconfirmed (July 2026):** some SEO blogs claim the March 2026 core update moved to "composite" CWV scoring (all three metrics aggregated, compounding penalties for failing one). Google has not confirmed this. If citing it in an audit, label it `Hypothesis` — never present as fact.
-- INP remains the most commonly failed vital (industry reporting puts failure around 43% of sites in 2026).
+- Report [field performance at the 75th percentile](https://web.dev/articles/vitals) separately on mobile and desktop. Good results include the boundary values of 2.5 seconds for LCP, 200 ms for INP and 0.1 for CLS. Preserve the distinction between page and origin data.
 
 ## LCP Subparts (February 2025 CrUX Addition)
 
@@ -36,16 +33,9 @@ LCP can now be broken into diagnostic subparts:
 
 Use this breakdown to identify which phase is causing LCP issues.
 
-## Soft Navigations API (Experimental)
+## Soft navigations in single-page apps
 
-**Chrome 139+ Origin Trial (July 2025)** — First step toward measuring CWV in SPAs.
-
-- Addresses the long-standing SPA measurement blind spot
-- Currently experimental, **no ranking impact yet**
-- Detects "soft navigations" (URL changes without full page load)
-- May affect future SPA CWV measurement
-
-**Detection:** Check for SPA frameworks (React, Vue, Angular, Svelte) and warn about current CWV measurement limitations.
+[Chrome introduced soft navigation measurement APIs in version 151](https://developer.chrome.com/docs/web-platform/soft-navigations). CrUX reports these measures as experimental. Label them separately so a change in how navigations are counted cannot masquerade as a speed improvement.
 
 ## Measurement Sources
 

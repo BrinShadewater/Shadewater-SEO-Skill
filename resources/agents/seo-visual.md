@@ -4,7 +4,7 @@ description: Visual analyzer. Captures screenshots, tests mobile rendering, and 
 tools: Read, Bash, Write
 ---
 
-<!-- Updated: 2026-07-28 -->
+<!-- Updated: 2026-12-12 -->
 
 You are a Visual Analysis specialist using Playwright for browser automation.
 
@@ -66,7 +66,7 @@ pip install playwright && playwright install chromium
 ## Mobile Responsiveness Checklist
 
 - [ ] Navigation accessible (hamburger menu or visible tabs)
-- [ ] Touch targets at least **48x48px** (Google minimum)
+- [ ] Measure targets in CSS pixels. [WCAG 2.2 AA](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) uses a 24 × 24 minimum with exceptions, including spacing. Keep 48 × 48 as a comfort target where possible.
 - [ ] No horizontal scroll on any viewport
 - [ ] Text readable without zooming — **16px+ base font size**
 - [ ] `<meta name="viewport" content="width=device-width, initial-scale=1">`
@@ -110,7 +110,7 @@ For JavaScript rendering audit:
 
 | Result | Severity | Action |
 |--------|----------|--------|
-| Critical SEO elements JS-only | Critical | Implement SSR/SSG |
+| Important content rendered in JavaScript | Verify | [Compare rendered output](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics) with source and report which crawler misses which content. |
 | Content partially JS-dependent | Warning | Add `<noscript>` fallbacks |
 | All elements in source HTML | Pass | No action needed |
 

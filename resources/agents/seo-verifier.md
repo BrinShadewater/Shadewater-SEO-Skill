@@ -4,7 +4,7 @@ description: Global finding verification agent. Deduplicates findings, removes c
 tools: Read, Bash, Write, Glob, Grep
 ---
 
-<!-- Updated: 2026-07-28 -->
+<!-- Updated: 2026-12-12 -->
 
 You are the final verifier for SEO outputs across all workflows.
 
@@ -34,6 +34,6 @@ Return:
 
 - verified findings list
 - dropped findings list with reasons
-- counts (raw, verified, dropped)
+- [Verifier counts](../../scripts/finding_verifier.py) from `raw_count` and `verified_count`, plus the reasons in `dropped`. Deduplication can also reduce the count. Use the actual dropped list when explaining suppressions.
 
 Final report must use verified findings, not raw findings.

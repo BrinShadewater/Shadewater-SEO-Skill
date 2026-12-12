@@ -6,7 +6,7 @@ description: >
   "analyze this page", "check page SEO", or provides a single URL for review.
 ---
 
-<!-- Updated: 2026-07-28 -->
+<!-- Updated: 2026-12-12 -->
 
 # Single Page Analysis
 
@@ -24,9 +24,9 @@ Apply `resources/references/llm-audit-rubric.md` for evidence standards, confide
 - External links: to authoritative sources, reasonable count
 
 ### Content Quality
-- Word count vs page type minimums (see quality-gates.md)
+- Check whether the answer is complete. Length ranges in quality-gates.md are planning aids.
 - Readability: Flesch Reading Ease score, grade level
-- Keyword density: natural (1-3%), semantic variations present
+- Check for readable language and unnecessary keyword repetition.
 - E-E-A-T signals: author bio, credentials, first-hand experience markers
 - Content freshness: publication date, last updated date
 
@@ -42,7 +42,7 @@ Apply `resources/references/llm-audit-rubric.md` for evidence standards, confide
 - Detect all types (JSON-LD preferred)
 - Validate required properties
 - Identify missing opportunities
-- NEVER recommend HowTo (deprecated) or FAQ (restricted to gov/health)
+- Check the [Google feature gallery](https://developers.google.com/search/docs/appearance/structured-data/search-gallery). FAQ and HowTo have no current rich result. Keep useful visible answers and steps.
 
 ### Images
 - Alt text: present, descriptive, includes keywords where natural

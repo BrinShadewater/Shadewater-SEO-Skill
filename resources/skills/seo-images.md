@@ -7,7 +7,7 @@ description: >
   or "image audit".
 ---
 
-<!-- Updated: 2026-07-28 -->
+<!-- Updated: 2026-12-12 -->
 
 # Image Optimization Analysis
 
@@ -17,7 +17,7 @@ description: >
 - Present on all `<img>` elements (except decorative: `role="presentation"`)
 - Descriptive: describes the image content, not "image.jpg" or "photo"
 - Includes relevant keywords where natural, not keyword-stuffed
-- Length: 10-125 characters
+- [Match the text to its function](https://www.w3.org/WAI/tutorials/images/decision-tree/). Describe an informative image briefly, state the destination of an image-only link and use `alt=""` for decoration. A length threshold alone cannot determine quality.
 
 **Good examples:**
 - "Professional plumber repairing kitchen sink faucet"
