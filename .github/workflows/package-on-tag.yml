@@ -2,51 +2,55 @@ name: Package On Tag
 
 on:
   push:
-    tags:
-      - "*"
+    tags: ["v*"]
+
+permissions:
+  contents: read
 
 jobs:
   package:
     runs-on: ubuntu-latest
+    env:
+      PYTHONUTF8: "1"
+      NAME: Shadewater-SEO-Skill
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install requests beautifulsoup4
+      - name: Build and check the release archive
+        run: |
+          [[ "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          grep -Fqx "# Shadewater SEO $GITHUB_REF_NAME" RELEASE.md
+          git archive --format=zip --prefix="$NAME/" --output="$NAME-$GITHUB_REF_NAME.zip" HEAD
+          python -m zipfile -e "$NAME-$GITHUB_REF_NAME.zip" unpacked
+          python "unpacked/$NAME/.github/check_package.py"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Shadewater-SEO-Skill-${{ github.ref_name }}
+          path: Shadewater-SEO-Skill-${{ github.ref_name }}.zip
+          if-no-files-found: error
+
+  publish:
+    needs: package
+    runs-on: ubuntu-latest
     permissions:
       contents: write
-
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Prepare metadata
-        run: |
-          REPO_NAME="${GITHUB_REPOSITORY##*/}"
-          TAG="${GITHUB_REF_NAME}"
-          PKG_NAME="${REPO_NAME}-${TAG}"
-          echo "REPO_NAME=${REPO_NAME}" >> "${GITHUB_ENV}"
-          echo "TAG=${TAG}" >> "${GITHUB_ENV}"
-          echo "PKG_NAME=${PKG_NAME}" >> "${GITHUB_ENV}"
-
-      - name: Build package
-        run: |
-          mkdir -p dist
-          zip -r "dist/${PKG_NAME}.zip" . \
-            -x ".git" ".git/*" ".git/**" \
-            -x ".github" ".github/*" ".github/**" \
-            -x "__pycache__/*" "scripts/__pycache__/*" \
-            -x "*.pyc" \
-            -x "LICENSE" "LICENSE.*" \
-            -x "README*" \
-            -x "docs" "docs/*" "docs/**" \
-            -x ".gitignore*" \
-            -x "seo-report-*.html"
-
-      - name: Upload workflow artifact
-        uses: actions/upload-artifact@v4
+      - uses: actions/download-artifact@v4
         with:
-          name: ${{ env.PKG_NAME }}
-          path: dist/${{ env.PKG_NAME }}.zip
-
-      - name: Publish release asset
-        uses: softprops/action-gh-release@v2
-        with:
-          name: ${{ env.REPO_NAME }} ${{ env.TAG }}
-          generate_release_notes: true
-          files: dist/${{ env.PKG_NAME }}.zip
+          name: Shadewater-SEO-Skill-${{ github.ref_name }}
+      - name: Publish a new tag without overwriting a prepared release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release already prepared. Keeping existing notes and assets."
+            exit 0
+          fi
+          gh release create "$GITHUB_REF_NAME" "Shadewater-SEO-Skill-$GITHUB_REF_NAME.zip" \
+            --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes \
+            --title "Shadewater SEO $GITHUB_REF_NAME"

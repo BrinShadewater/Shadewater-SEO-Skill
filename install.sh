@@ -103,7 +103,6 @@ copy_skill() {
       --exclude "docs/" \
       --exclude ".gitignore" \
       --exclude "README*" \
-      --exclude "LICENSE*" \
       --exclude "install.*" \
       --exclude "__pycache__/" \
       --exclude "*.pyc" \
@@ -122,7 +121,6 @@ copy_skill() {
         --exclude="docs/*" \
         --exclude=".gitignore" \
         --exclude="README*" \
-        --exclude="LICENSE*" \
         --exclude="install.*" \
         --exclude="__pycache__" \
         --exclude="*.pyc" \

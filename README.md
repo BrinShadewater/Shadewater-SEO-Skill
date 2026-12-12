@@ -1,6 +1,8 @@
 # 🌊 Shadewater SEO
 
-![Licence](https://img.shields.io/badge/licence-MIT-blue?style=flat-square) ![Python](https://img.shields.io/badge/python-3.11%2B-3776ab?style=flat-square) ![Claude Skill](https://img.shields.io/badge/Claude-skill-d97757?style=flat-square) ![Shadewater Labs](https://img.shields.io/badge/Shadewater%20Labs-%E2%9A%97%EF%B8%8F-6b4fa2?style=flat-square)
+![Licence](https://img.shields.io/badge/licence-MIT-blue?style=flat-square) ![Python](https://img.shields.io/badge/python-3.11%2B-3776ab?style=flat-square) ![Claude Skill](https://img.shields.io/badge/Claude-skill-d97757?style=flat-square) ![Shadewater Labs](https://img.shields.io/badge/Shadewater%20Labs-%E2%9A%97%EF%B8%8F-6b4fa2?style=flat-square) [![Release](https://img.shields.io/github/v/release/BrinShadewater/Shadewater-SEO-Skill?style=flat-square)](https://github.com/BrinShadewater/Shadewater-SEO-Skill/releases/latest)
+
+[Release notes](RELEASE.md) · [Changelog](CHANGELOG.md)
 
 The SEO audit skill for Shadewater Labs sites — [datagoblin.ca](https://datagoblin.ca),
 shadewaterlabs.com, strangeharvestmovie.com, and whatever ships next. It runs LLM-first
@@ -61,6 +63,27 @@ Each maps to a doc under `resources/skills/`, with specialist agent definitions 
 table lives in [SKILL.md](SKILL.md).
 
 ## 📦 Install
+
+**Try a report offline.** Download the versioned ZIP under **Assets** on the
+[latest release](https://github.com/BrinShadewater/Shadewater-SEO-Skill/releases/latest).
+Extract it and open a terminal in the folder containing `SKILL.md`. Use Python 3.11+
+and a fresh output folder.
+
+```shell
+python -m pip install requests beautifulsoup4
+python examples/run_demo.py --output ../seo-demo
+```
+
+Open `../seo-demo/SEO-REPORT.html`, then look for the missing H1 in `../seo-demo/ACTION-PLAN.md`.
+The example uses invented evidence and writes both agent handoffs. No site, browser
+or API key required.
+
+To install that exact copy for Codex, run `bash install.sh --target codex --source local`
+or `pwsh -NoProfile -File ./install.ps1 --target codex --source local` on Windows.
+For Claude Code, replace `codex` with `claude`. Run the demo outside the extracted
+folder if you want to keep the sample reports out of the installed skill.
+
+**From Git** you can also install the current development version.
 
 ```bash
 git clone https://github.com/BrinShadewater/Shadewater-SEO-Skill.git
