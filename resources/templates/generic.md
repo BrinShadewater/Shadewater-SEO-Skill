@@ -1,4 +1,4 @@
-<!-- Updated: 2026-07-28 -->
+<!-- Updated: 2026-12-12 -->
 # Generic Business SEO Strategy Template
 
 ## Overview
@@ -55,7 +55,9 @@ This template applies to businesses that don't fit neatly into SaaS, local servi
 
 ## Content Quality Standards
 
-### Minimum Word Counts
+### Suggested coverage
+
+Use the following as editorial estimates. [Google has no preferred word count](https://developers.google.com/search/docs/fundamentals/creating-helpful-content). Skip filler when the page already answers the visitor’s question.
 | Page Type | Min Words |
 |-----------|-----------|
 | Homepage | 500 |
@@ -140,5 +142,5 @@ Adjust this template based on:
 - [ ] Provide original data, research, or unique perspectives AI cannot find elsewhere
 - [ ] Maintain consistent entity information (brand, people, products) across the web
 - [ ] Structure content with clear headings, definitions, and step-by-step formats
-- [ ] Consider adding an `llms.txt` file at site root (emerging convention for AI crawlers — Google treats it as a regular text file)
+- [ ] Only maintain `llms.txt` for a known consumer. [Google Search does not use it](https://developers.google.com/search/docs/appearance/ai-features).
 - [ ] Monitor AI citation across Google AI Overviews, ChatGPT, Perplexity, and Bing Copilot

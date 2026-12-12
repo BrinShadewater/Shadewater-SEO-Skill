@@ -1,9 +1,7 @@
-<!-- Updated: 2026-07-28 -->
+<!-- Updated: 2026-12-12 -->
 # Schema.org Types — Status & Recommendations
 
-**Schema.org Version:** 29.4 (December 8, 2025)
-
-Primary Google source checked: https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data
+Check the [Google feature gallery](https://developers.google.com/search/docs/appearance/structured-data/search-gallery) and [structured data policies](https://developers.google.com/search/docs/appearance/structured-data/sd-policies) alongside the vocabulary. Valid Schema.org markup can describe the page without qualifying for a Google enhancement.
 
 ## Format Preference
 Prefer **JSON-LD** (`<script type="application/ld+json">`) for new implementations because Google says it is usually easiest to implement and maintain at scale.
@@ -12,7 +10,7 @@ Google supports JSON-LD, Microdata, and RDFa when valid and properly implemented
 
 ---
 
-## Active — Recommend freely
+## Candidate types for matching content
 
 | Type | Use Case | Key Properties |
 |------|----------|----------------|
@@ -29,7 +27,8 @@ Google supports JSON-LD, Microdata, and RDFa when valid and properly implemented
 | Review | Individual reviews | reviewRating, author, itemReviewed, reviewBody |
 | AggregateRating | Rating summaries | ratingValue, reviewCount, bestRating, worstRating |
 | BreadcrumbList | Navigation | itemListElement with position, name, item |
-| WebSite | Site-level | name, url, potentialAction (SearchAction for sitelinks search) |
+| WebSite | Home page | name, url, alternateName for [site name preferences](https://developers.google.com/search/docs/appearance/site-names) |
+| Dataset | Data collection landing page | name, description and [Dataset Search metadata](https://developers.google.com/search/docs/appearance/structured-data/dataset) |
 | WebPage | Page-level | name, description, datePublished, dateModified |
 | Person | Author/team | name, jobTitle, url, sameAs, image, worksFor |
 | ContactPage | Contact pages | name, url |
@@ -44,7 +43,7 @@ Google supports JSON-LD, Microdata, and RDFa when valid and properly implemented
 
 ---
 
-## Deprecated — Never recommend
+## Retired Google features
 
 | Type | Status | Since | Notes |
 |------|--------|-------|-------|
@@ -56,36 +55,11 @@ Google supports JSON-LD, Microdata, and RDFa when valid and properly implemented
 | LearningVideo | Retired from rich results | June 2025 | Use VideoObject instead |
 | ClaimReview | Retired from rich results | June 2025 | Fact-check markup no longer generates rich results |
 | VehicleListing | Retired from rich results | June 2025 | Vehicle listing structured data discontinued |
-| Book Actions | Deprecated then REVERSED | June 2025 | **Still functional as of Feb 2026** — historical note only |
 | Practice Problem | Retired from rich results | Late 2025 | Educational practice problems no longer displayed |
-| Dataset | Retired from rich results | Late 2025 | Dataset Search feature discontinued |
 
----
+## Product pages and returns
 
-## Recent Additions (2024-2026)
-
-| Type/Feature | Added | Notes |
-|-------------|-------|-------|
-| Product Certification markup | April 2025 | Energy ratings, safety certifications. Replaced EnergyConsumptionDetails. |
-| ProductGroup | 2025 | E-commerce product variants with variesBy, hasVariant properties |
-| ProfilePage | 2025 | Author/creator profile pages with mainEntity Person for E-E-A-T |
-| DiscussionForumPosting | 2024 | For forum/community content |
-| Speakable | Updated 2024 | For voice search optimization |
-| LoyaltyProgram | June 2025 | Member pricing, loyalty card structured data |
-| Organization-level shipping/return policies | November 2025 | Configure via Search Console without Merchant Center |
-| ConferenceEvent | December 2025 | Schema.org v29.4 addition |
-| PerformingArtsEvent | December 2025 | Schema.org v29.4 addition |
-
-## E-commerce Requirements (Updated)
-
-| Requirement | Status | Since |
-|-------------|--------|-------|
-| `returnPolicyCountry` in MerchantReturnPolicy | **Required** | March 2025 |
-| Product variant structured data | Expanded | 2025 — includes apparel, cosmetics, electronics |
-
-> **Note:** Content API for Shopping sunsets August 18, 2026. Migrate to Merchant API.
-
----
+Distinguish [merchant listings and product snippets](https://developers.google.com/search/docs/appearance/structured-data/product) before checking properties. In an [organisation return policy](https://developers.google.com/search/docs/appearance/structured-data/return-policy), `applicableCountry` describes where the policy applies. The recommended `returnPolicyCountry` instead names the destination for returns.
 
 ## Validation Checklist
 

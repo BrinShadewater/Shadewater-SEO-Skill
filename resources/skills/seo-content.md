@@ -6,7 +6,7 @@ description: >
   "readability check", "thin content", or "content audit".
 ---
 
-<!-- Updated: 2026-07-28 -->
+<!-- Updated: 2026-12-12 -->
 
 # Content Quality & E-E-A-T Analysis
 
@@ -49,8 +49,8 @@ Read `resources/references/eeat-framework.md` for full criteria.
 ## Content Metrics
 
 ### Word Count Analysis
-Compare against page type minimums:
-| Page Type | Minimum |
+[Google specifies no preferred word count](https://developers.google.com/search/docs/fundamentals/creating-helpful-content). These examples help plan coverage.
+| Page Type | Example length |
 |-----------|---------|
 | Homepage | 500 |
 | Service page | 800 |
@@ -58,7 +58,7 @@ Compare against page type minimums:
 | Product page | 300+ (400+ for complex products) |
 | Location page | 500-600 |
 
-> **Important:** These are **topical coverage floors**, not targets. Google has confirmed word count is NOT a direct ranking factor. The goal is comprehensive topical coverage — a 500-word page that thoroughly answers the query will outrank a 2,000-word page that doesn't. Use these as guidelines for adequate coverage depth, not rigid requirements.
+> Judge coverage against the reader’s need. A short answer can be complete.
 
 ### Readability
 - Flesch Reading Ease: target 60-70 for general audience
@@ -70,7 +70,7 @@ Compare against page type minimums:
 
 ### Keyword Optimization
 - Primary keyword in title, H1, first 100 words
-- Natural density (1-3%)
+- Natural use of the terms readers recognise, without a density quota
 - Semantic variations present
 - No keyword stuffing
 
@@ -149,12 +149,12 @@ GEO is a workflow label for AI-answer visibility, not a replacement for SEO. Key
 
 ## Passage Indexing Optimization
 
-Google's Passage Indexing (active since 2021) ranks individual passages independently for specific long-tail queries. Optimize by:
+[Google can understand individual passages](https://developers.google.com/search/docs/appearance/ai-features) within a longer page. Review the clarity of each section.
 
 - Ensuring each major section (H2 or H3 block) is self-contained and answers one clear question
 - Keeping sections concise enough to answer one user intent without enforcing artificial word counts
 - Using descriptive headings that provide context even if the passage is extracted
-- Front-loading the direct answer in the first 40-50 words of the passage
+- Put the answer early when it helps the reader.
 
 ## Content Freshness
 

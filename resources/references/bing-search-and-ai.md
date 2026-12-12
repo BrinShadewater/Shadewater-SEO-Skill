@@ -1,12 +1,12 @@
-<!-- Updated: 2026-07-28 -->
+<!-- Updated: 2026-12-12 -->
 
 # Bing Search And AI Guidance
 
 Primary sources:
 
-- Bing Webmaster Guidelines: https://www.bing.com/webmasters/help/guidelines-30fba23a
+- Bing Webmaster Guidelines: https://www.bing.com/webmasters/help/webmaster-guidelines-30fba23a
 - How Bing delivers search results: https://support.microsoft.com/en-us/bing/how-bing-delivers-search-results
-- AI Performance in Bing Webmaster Tools: https://blogs.bing.com/webmaster/February-2026-284b440771373a5a245425a5d31a8ad6/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview
+- AI Performance in Bing Webmaster Tools: https://blogs.bing.com/webmaster/February-2026/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview
 
 Provider scope: Bing Search, Bing Webmaster Tools, and Microsoft AI search surfaces that expose Bing-powered reporting.
 
@@ -14,14 +14,11 @@ Provider scope: Bing Search, Bing Webmaster Tools, and Microsoft AI search surfa
 
 Bing guidance emphasizes useful, discoverable pages, clear site structure, crawlable content, quality signals, and avoiding manipulative behavior. Bing also gives webmasters AI-specific reporting through the AI Performance public preview in Bing Webmaster Tools.
 
-## 2026 Guideline Rewrite
+## Reading AI visibility evidence
 
-Bing rewrote its webmaster guidelines in 2026 to cover AI surfaces directly:
+[Microsoft’s AI Performance report](https://blogs.bing.com/webmaster/February-2026/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview) measures citations in supported experiences. Grounding queries are a sample. A citation count does not tell you where a link appeared or whether it earned a click.
 
-- Guidelines now extend to **Copilot grounding and citations** as eligibility outcomes alongside classic ranking — GEO is named in the official guidelines.
-- Robots meta directives are now specified per AI experience: **NOARCHIVE prevents content from being used in Copilot responses and grounding results.**
-- AI-generated content stance softened, but **AI abuse definitions expanded** (scaled low-value AI content remains a violation).
-- Bing's index is the retrieval layer for ChatGPT search and Microsoft Copilot — a page missing from Bing is invisible to both regardless of Google rankings. This raises the audit weight of Bing indexation for AI visibility.
+A missing Bing result warrants checking that URL in Bing Webmaster Tools. Check other providers separately, including [OpenAI’s search crawler](https://platform.openai.com/docs/bots), before drawing conclusions about their coverage.
 
 ## Audit Priorities
 

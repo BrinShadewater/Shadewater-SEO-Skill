@@ -7,7 +7,7 @@ description: >
   "Core Web Vitals", "site speed", or "security headers".
 ---
 
-<!-- Updated: 2026-09-03 -->
+<!-- Updated: 2026-12-12 -->
 
 # Technical SEO Audit
 
@@ -37,6 +37,7 @@ As of 2025-2026, AI companies actively crawl the web to train models and power A
 
 | Crawler | Company | robots.txt token | Purpose |
 |---------|---------|-----------------|---------|
+| OAI-SearchBot | OpenAI | `OAI-SearchBot` | [ChatGPT search](https://platform.openai.com/docs/bots) |
 | GPTBot | OpenAI | `GPTBot` | Model training |
 | ChatGPT-User | OpenAI | `ChatGPT-User` | Real-time browsing |
 | ClaudeBot | Anthropic | `ClaudeBot` | Model training |
@@ -45,12 +46,12 @@ As of 2025-2026, AI companies actively crawl the web to train models and power A
 | PerplexityBot | Perplexity | `PerplexityBot` | Search index only — Perplexity states it is **not** used for model training |
 | Perplexity-User | Perplexity | `Perplexity-User` | Real-time fetches on a user's behalf |
 | Bytespider | ByteDance | `Bytespider` | Model training |
-| Google-Extended | Google | `Google-Extended` | Gemini training (NOT search) |
+| Google-Extended | Google | `Google-Extended` | [Gemini product controls](https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers) separate from Search |
 | CCBot | Common Crawl | `CCBot` | Open dataset |
 
 **Key distinctions:**
 - Blocking `Google-Extended` prevents Gemini training use but does NOT affect Google Search indexing or AI Overviews (those use `Googlebot`)
-- Blocking `GPTBot` prevents OpenAI training but does NOT prevent ChatGPT from citing your content via browsing (`ChatGPT-User`)
+- Check search access separately from training preferences. A user-initiated visit is a third case.
 - Blocking `PerplexityBot` removes a site from Perplexity's search index; it is not a training opt-out, because Perplexity says the bot does not collect training data
 - Adoption figures for AI-specific robots.txt rules vary by study and sample; do not quote a percentage without naming the study
 
@@ -100,16 +101,16 @@ Allow: /
 
 ### 5. Mobile Optimization
 - Responsive design: viewport meta tag, responsive CSS
-- Touch targets: minimum 48x48px with 8px spacing
+- [WCAG 2.2 AA](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) uses 24 × 24 CSS pixels with exceptions, including spacing. A larger 48 × 48 target can improve usability.
 - Font size: minimum 16px base
 - No horizontal scroll
-- Mobile-first indexing: Google indexes mobile version. **Mobile-first indexing is 100% complete as of July 5, 2024.** Google now crawls and indexes ALL websites exclusively with the mobile Googlebot user-agent.
+- [Compare the mobile and desktop versions](https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing) for equivalent primary content and metadata. Check access to the resources needed to render both.
 
 ### 6. Core Web Vitals
-- **LCP** (Largest Contentful Paint): target <2.5s
-- **INP** (Interaction to Next Paint): target <200ms
+- **LCP** (Largest Contentful Paint): target ≤2.5s
+- **INP** (Interaction to Next Paint): target ≤200ms
   - INP replaced FID on March 12, 2024. FID was fully removed from all Chrome tools (CrUX API, PageSpeed Insights, Lighthouse) on September 9, 2024. Do NOT reference FID anywhere.
-- **CLS** (Cumulative Layout Shift): target <0.1
+- **CLS** (Cumulative Layout Shift): target ≤0.1
 - Evaluation uses 75th percentile of real user data
 - Use PageSpeed Insights API or CrUX data if MCP available
 
@@ -170,47 +171,9 @@ Google clarified three points in its JavaScript SEO basics documentation on Dece
 
 ---
 
-## Voice Search Optimization
+## Voice search
 
-Voice search (Google Assistant/Gemini, Siri, Alexa) selects answers primarily from **Featured Snippets** and requires specific optimization signals.
-
-### Key Facts
-- The commonly cited figures (roughly 40% of voice answers from Featured Snippets, 46% local intent, mobile-dominant, fast TTFB favoured) come from third-party studies of 2018–2019 vintage (Backlinko, BrightLocal). No provider publishes voice-answer statistics. Label any of them `Hypothesis` in a report and do not present them as current measurements.
-- Cortana was retired by Microsoft in 2023; do not list it as a target.
-
-### Checklist
-
-| Check | Requirement | Pass Threshold |
-|-------|-------------|----------------|
-| Page speed | TTFB < 2s (critical — voice results heavily favor fast pages) | < 2000ms |
-| HTTPS | Required for voice results | Must be HTTPS |
-| Featured Snippet | Direct answer in first 40-55 words after H-tag | Present |
-| FAQ phrasing | H2/H3 phrased as natural language questions | ≥ 3 question H-tags |
-| Local schema | LocalBusiness with address, phone, hours (local intent queries) | If local business |
-| `speakable` schema | Marks top answer paragraphs for Google Assistant | Recommended |
-| Mobile accessibility | 100% accessible on mobile | Required |
-
-### `speakable` Schema Implementation
-```json
-{
-  "@context": "https://schema.org",
-  "@type": "Article",
-  "speakable": {
-    "@type": "SpeakableSpecification",
-    "cssSelector": [".article-summary", "h2 + p", "[itemprop='description']"]
-  }
-}
-```
-
-### Voice Search by Platform
-
-| Platform | Index Source | Primary Optimization |
-|----------|-------------|---------------------|
-| **Google Assistant / Gemini** | Google index | Featured Snippet ownership, fast TTFB, `speakable` |
-| **Siri** | Google (web results since September 2017; image results from Bing) | Same as Google Search |
-| **Alexa** | Bing | Featured Snippet, Bing indexed content, Bing Webmaster Tools |
-
-> **Note**: For Alexa, submit your site via **Bing Webmaster Tools** (separate from Google Search Console). Siri's web answers come from Google, not Bing — the older "Siri = Bing" advice is out of date.
+[Google’s speakable beta](https://developers.google.com/search/docs/appearance/structured-data/speakable) covers English-language news for US users on compatible devices. Use it only in that context. Do not assign general voice ranking improvements to markup or a fixed answer length.
 
 ## Execution Plan
 

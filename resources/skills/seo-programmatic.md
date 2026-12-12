@@ -8,7 +8,7 @@ description: >
   "generated pages", or "data-driven SEO".
 ---
 
-<!-- Updated: 2026-07-28 -->
+<!-- Updated: 2026-12-12 -->
 
 # Programmatic SEO Analysis & Planning
 
@@ -16,6 +16,8 @@ Build and audit SEO pages generated at scale from structured data sources.
 Enforces quality gates to prevent thin content penalties and index bloat.
 
 ## Data Source Assessment
+
+[Google’s spam policies](https://developers.google.com/search/docs/essentials/spam-policies) distinguish useful pages from doorway and scaled content abuse. Review a sample from the sparsest records before launch. A numerical overlap score only flags candidates for inspection.
 
 Evaluate the data powering programmatic pages:
 - **CSV/JSON files**: Row count, column uniqueness, missing values

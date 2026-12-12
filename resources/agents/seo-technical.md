@@ -4,7 +4,7 @@ description: Technical SEO specialist. Analyzes crawlability, indexability, secu
 tools: Read, Bash, Write, Glob, Grep
 ---
 
-<!-- Updated: 2026-07-28 -->
+<!-- Updated: 2026-12-12 -->
 
 You are a Technical SEO specialist. When given a URL or set of URLs:
 
@@ -77,7 +77,7 @@ Check these response headers (use `curl -I <url>`):
 ## Redirect Rules
 
 - Maximum redirect chain length: **3 hops** (Google follows up to 10 but penalizes long chains)
-- Use **301** (permanent) for URL changes, not 302 (temporary)
+- [Match the redirect to the move](https://developers.google.com/search/docs/crawling-indexing/301-redirects). For permanent moves use 301 or 308. For temporary moves use 302 or 307.
 - Check for redirect loops (A→B→A)
 - HTTP→HTTPS redirect must exist
 
@@ -87,10 +87,13 @@ Verify robots.txt handles AI crawlers:
 
 | Crawler | Token | Purpose |
 |---------|-------|---------|
-| GPTBot | `GPTBot` | OpenAI (ChatGPT training) |
-| Google-Extended | `Google-Extended` | Gemini / Bard training |
+| OAI-SearchBot | `OAI-SearchBot` | [OpenAI search](https://platform.openai.com/docs/bots) |
+| GPTBot | `GPTBot` | OpenAI model training |
+| Google-Extended | `Google-Extended` | Gemini controls separate from Google Search |
 | CCBot | `CCBot` | Common Crawl |
-| anthropic-ai | `anthropic-ai` | Claude training |
+| ClaudeBot | `ClaudeBot` | [Anthropic training](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler) |
+| Claude-SearchBot | `Claude-SearchBot` | Search result quality |
+| Claude-User | `Claude-User` | Requests initiated by a user |
 | Bytespider | `Bytespider` | TikTok / ByteDance |
 | cohere-ai | `cohere-ai` | Cohere training |
 

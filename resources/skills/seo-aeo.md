@@ -2,17 +2,16 @@
 name: seo-aeo
 description: >
   Answer Engine Optimization audit — optimizes for zero-click rich results:
-  Featured Snippets, People Also Ask (PAA), Knowledge Panel, and Sitelinks
-  Searchbox. Distinct from GEO (AI-generated summaries). Use when user says
+  Featured Snippets, People Also Ask (PAA), Knowledge Panels and sitelinks. Distinct from GEO (AI-generated summaries). Use when user says
   "featured snippet", "people also ask", "knowledge panel", "answer box",
   "zero-click", or "AEO".
 ---
 
-<!-- Updated: 2026-07-28 -->
+<!-- Updated: 2026-12-12 -->
 
 # Answer Engine Optimization (AEO)
 
-AEO is a workflow label for answer-oriented search features such as Featured Snippets, People Also Ask, Knowledge Panels, and Sitelinks Searchbox. It is not a separate replacement for SEO. Use official provider docs first, and keep Google/Bing/regional recommendations scoped.
+AEO is a workflow label for answer-oriented search features such as Featured Snippets, People Also Ask, Knowledge Panels and sitelinks. It is not a separate replacement for SEO. Use official provider docs first, and keep Google/Bing/regional recommendations scoped.
 
 For Google generative AI features, read `resources/references/google-ai-optimization-guide.md`: Google treats AI Search visibility as an extension of normal Search quality, crawlability, indexability, snippet eligibility, helpful content, and page experience. Do not recommend `llms.txt`, special AI schema, or artificial chunking as Google AEO/GEO requirements.
 
@@ -23,7 +22,7 @@ For Google generative AI features, read `resources/references/google-ai-optimiza
 | **Featured Snippet** (AEO) | Best direct answer to exact query | 40-55 word answer immediately after matching H-tag |
 | **People Also Ask** (AEO) | Question-intent pages, conversational H-tags | Question-phrased H2/H3, concise 30-50 word answer |
 | **Knowledge Panel** (AEO) | Entity KG match (Wikipedia/Wikidata) | `sameAs`, Organization/Person schema, entity disambiguation |
-| **Sitelinks Searchbox** (AEO) | Site authority + WebSite schema | `WebSite` + `SearchAction` schema |
+| **Sitelinks** | Automated selection | Clear navigation and descriptive internal links |
 | **AI Overview / AI Mode** (GEO) | Google Search index and quality systems | Foundational SEO, snippet eligibility, helpful unique content, clear structure |
 
 ## Audit Checklist
@@ -53,7 +52,7 @@ For Google generative AI features, read `resources/references/google-ai-optimiza
 - [ ] ≤4 columns (wider tables are truncated)
 - [ ] First column is the primary entity (product, plan, country)
 
-**`speakable` schema (voice + Google Assistant):**
+**Optional for [eligible English-language news](https://developers.google.com/search/docs/appearance/structured-data/speakable) on supported US devices:**
 ```json
 {
   "@type": "Article",
@@ -117,34 +116,9 @@ Knowledge Panels are sourced from Google's Knowledge Graph. They appear for enti
 
 ---
 
-### 4. Sitelinks Searchbox
+### 4. Sitelinks
 
-Appears when users search your brand directly. Requires:
-- High brand search volume (signal: GSC showing branded queries)
-- `WebSite` schema with `SearchAction` pointing to your internal search URL
-
-**Required schema:**
-```json
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "url": "https://example.com/",
-  "potentialAction": {
-    "@type": "SearchAction",
-    "target": {
-      "@type": "EntryPoint",
-      "urlTemplate": "https://example.com/search?q={search_term_string}"
-    },
-    "query-input": "required name=search_term_string"
-  }
-}
-```
-
-- [ ] Schema added to **homepage only**
-- [ ] `urlTemplate` returns a valid results page (not 404)
-- [ ] Internal site search is functional and indexes your content
-
----
+[Google selects sitelinks automatically](https://developers.google.com/search/docs/appearance/sitelinks). Check the navigation, page titles and anchor text for important destinations. The [sitelinks search box was retired](https://developers.google.com/search/blog/2024/10/sitelinks-search-box). Do not recommend adding `SearchAction` for this purpose.
 
 ## Output Format
 
@@ -170,9 +144,9 @@ Appears when users search your brand directly. Requires:
 - sameAs count: [N]
 - Missing sameAs: [List]
 
-### Sitelinks Searchbox
-- WebSite schema: [Present/Absent]
-- SearchAction: [Valid/Invalid/Missing]
+### Sitelinks
+- Key destinations reached through descriptive links: [URLs or gaps]
+- Observed sitelinks: [query, date and evidence, or unknown]
 
 ### Priority Fixes
 [Ordered by impact]

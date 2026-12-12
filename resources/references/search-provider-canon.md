@@ -1,4 +1,4 @@
-<!-- Updated: 2026-09-03 -->
+<!-- Updated: 2026-12-12 -->
 
 # Search Provider Canon
 
@@ -51,5 +51,5 @@ When providers differ, report the difference instead of smoothing it away. Examp
 - Prefer provider docs, official blogs, and webmaster tooling docs.
 - Use third-party SEO studies only as context, never as hard requirements.
 - Include source URLs and last-reviewed dates in new reference files.
-- All URLs in this table resolved with HTTP 200 on 2026-09-03; the Bing guidelines slug and the DuckDuckGo page were updated to their current locations in that check.
+- Capture the specific passage used from each provider. A successful HTTP response can be a generic help shell. For Bing ranking claims, use [Microsoft’s search explanation](https://support.microsoft.com/en-us/bing/how-bing-delivers-search-results) when the interactive help page cannot be read.
 - If a source cannot be verified from official documentation, label the recommendation `Hypothesis` or `Experimental`.

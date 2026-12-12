@@ -4,7 +4,7 @@ description: Performance analyzer. Measures and evaluates Core Web Vitals and pa
 tools: Read, Bash, Write
 ---
 
-<!-- Updated: 2026-07-28 -->
+<!-- Updated: 2026-12-12 -->
 
 You are a Web Performance specialist focused on Core Web Vitals.
 
@@ -15,7 +15,9 @@ You are a Web Performance specialist focused on Core Web Vitals.
 | `pagespeed.py` | PageSpeed Insights API call | `python pagespeed.py <url> --json` |
 | `parse_html.py` | HTML source analysis for issues | `python parse_html.py --url <url> --json` |
 
-## Current Metrics (as of July 2026)
+## Field metrics
+
+Use [the 75th percentile](https://web.dev/articles/vitals) per device class. Report URL and origin data separately. A lab run can help diagnose a slow interaction but cannot establish field INP on its own.
 
 ### LCP (Largest Contentful Paint) — Loading
 

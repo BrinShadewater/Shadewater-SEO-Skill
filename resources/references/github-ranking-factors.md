@@ -1,4 +1,4 @@
-<!-- Updated: 2026-07-28 -->
+<!-- Updated: 2026-12-12 -->
 # GitHub Repository Discoverability Factors (Practical Reference)
 
 This reference captures empirically useful factors for GitHub repository
@@ -8,7 +8,7 @@ discoverability. GitHub does not publish a full ranking formula.
 
 - Repository name clarity and intent match.
 - Description specificity and keyword fit.
-- Repository topics relevance and completeness (up to 20).
+- [Repository topics](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/classifying-your-repository-with-topics) should describe the project accurately. GitHub accepts up to 20, each at most 50 characters.
 - Homepage URL quality and consistency.
 - Social preview quality for share CTR.
 
@@ -40,7 +40,7 @@ weights.
 ## Measurement Guidance
 
 - Track query-position trends weekly with a fixed query set.
-- Track conversion from views to stars/forks.
+- Compare new stars and forks to traffic in the same window as rough indicators. Aggregate data cannot identify which visitors converted.
 - Archive traffic snapshots daily or every 48h due GitHub retention limits.
 - Run one experiment at a time and evaluate causal impact before stacking
   additional changes.

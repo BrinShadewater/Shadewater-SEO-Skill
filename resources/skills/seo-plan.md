@@ -7,11 +7,13 @@ description: >
   "site architecture", or "SEO roadmap".
 ---
 
-<!-- Updated: 2026-07-28 -->
+<!-- Updated: 2026-12-12 -->
 
 # Strategic SEO Planning
 
 ## Process
+
+Treat page lengths and link counts as illustrative. [Plan for the reader’s goal](https://developers.google.com/search/docs/fundamentals/creating-helpful-content), then choose the smallest set of pages that meets it. Add [links with descriptive text](https://developers.google.com/search/docs/crawling-indexing/links-crawlable) where a reader would benefit from a next step.
 
 ### 1. Discovery
 - Business type, target audience, competitors, goals

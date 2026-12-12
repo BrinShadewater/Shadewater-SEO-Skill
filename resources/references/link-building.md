@@ -1,4 +1,4 @@
-<!-- Updated: 2026-07-28 -->
+<!-- Updated: 2026-12-12 -->
 
 # Link Building Guidelines
 
@@ -49,24 +49,9 @@ Create linkable assets that journalists and publishers want to reference:
 
 ---
 
-## Anchor Text Profile Targets
+## Anchor text review
 
-Healthy anchor text distribution (approximate targets for most sites):
-
-| Anchor Type | Target Range | Example |
-|-------------|--------------|---------|
-| Branded | 40-50% | "Data Goblin", "datagoblin.ca" |
-| Naked URL | 20-30% | "datagoblin.ca/article" |
-| Generic | 15-20% | "click here", "read more", "this post" |
-| Partial match | 5-10% | "red team operations guide" |
-| Exact match | ≤ 5% | "red team operations" |
-
-**Warning signs:**
-- Exact-match anchor > 10% → high spam score risk
-- Naked URLs < 5% → unnatural pattern
-- All anchors from same domain → link farm signal
-
----
+Sample the linking pages and read each anchor in context. [Google recommends descriptive, natural text](https://developers.google.com/search/docs/crawling-indexing/links-crawlable). There is no provider-mandated mix of brand and exact-match anchors. Check [paid placements](https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links) for appropriate qualification.
 
 ## Toxic Link Detection
 
@@ -78,20 +63,9 @@ Signs of toxic / spammy links:
 - Site is a foreign-language scraper with your content
 - Domain registered < 3 months ago with hundreds of outbound links
 
-**Threshold for action**: If toxic links represent > 15% of your link profile and you have received manual action notices, consider disavow.
-
----
-
 ## Disavow File Creation
 
-**When to disavow:**
-- After a manual action for "unnatural links" from Google Search Console
-- When paid/trade links cannot be removed and represent > 10% of link profile
-- After a competitor negative SEO attack (hundreds of spammy links in short time)
-
-**When NOT to disavow:**
-- As a precaution (Google ignores most spam automatically post-2024)
-- In response to low DA/DR links alone — low authority ≠ toxic
+[Google advises disavowing only in limited circumstances](https://support.google.com/webmasters/answer/2648487?hl=en). Look for substantial artificial linking that has led to a manual action or is likely to do so. Try removal first. An authority score or a fixed share of suspect links is insufficient.
 
 ### Disavow File Format
 ```
@@ -106,11 +80,7 @@ domain:linkfarm-example.net
 https://mixed-site.com/spam-page-linking-to-me
 ```
 
-**Submit via**: Google Search Console → Links → Disavow Links
-
-**Important**: Disavow effects take 3-6 months to reflect in rankings. Do not re-disavow previously disavowed domains.
-
----
+A new upload replaces the property's existing list. Preserve valid entries, confirm the exact property and obtain the site owner's approval first. Do not promise a ranking recovery date.
 
 ## Manual Action Recovery Steps
 
@@ -124,8 +94,7 @@ If you received a manual action for unnatural links:
    - Explain what you found
    - What you removed / disavowed
    - Why it won't happen again
-6. **Typical review time**: 2-8 weeks
-7. **If denied**: clean up more aggressively, wait 30 days, resubmit
+6. **If denied**, review the reason, address remaining violations and document the changes before resubmitting.
 
 ---
 
@@ -136,8 +105,8 @@ If you received a manual action for unnatural links:
 Internal links distribute PageRank (link equity) across the site. Key rules:
 
 - **Pillar pages** should receive the most internal links
-- **Orphan pages** (≤1 internal link) receive almost no equity — detect with `internal_links.py`
-- **Nofollow on internal links** wastes equity — remove unless intentionally blocking a page
+- **Orphan candidates** have no incoming internal links in the sample. Confirm across the full site before classifying them.
+- **Internal navigation** should use [crawlable, descriptive links](https://developers.google.com/search/docs/crawling-indexing/links-crawlable). A nofollow attribute cannot prevent indexing.
 - **Deep pages** (3+ clicks from homepage) are crawled less frequently — flatten architecture where possible
 - **Anchor text diversity**: use descriptive anchors on internal links, not "click here"
 

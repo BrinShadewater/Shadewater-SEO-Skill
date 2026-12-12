@@ -1,10 +1,12 @@
-<!-- Updated: 2026-07-28 -->
+<!-- Updated: 2026-12-12 -->
 # GitHub SEO Report Template
 
 ## 1) Audit Summary
 
 - Repository:
-- Scope date:
+- Scope date and repository revision:
+- [GitHub traffic window](https://docs.github.com/en/rest/metrics/traffic) in UTC and access limitations:
+- Search query, sort, sample depth and incomplete results:
 - Overall score band:
 - Top 3 issues:
 - Top 3 opportunities:
@@ -17,7 +19,7 @@
 | Views | | | | |
 | Unique visitors | | | | |
 | Clones | | | | |
-| Visitor -> Star rate | | | | |
+| New stars per visitor (proxy) | | | | |
 | Community completion | | | | |
 
 ## 3) Findings Table

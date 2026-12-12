@@ -6,7 +6,7 @@ description: >
   strategy, and traffic archival planning.
 ---
 
-<!-- Updated: 2026-07-28 -->
+<!-- Updated: 2026-12-12 -->
 
 # GitHub Repository SEO
 
@@ -124,4 +124,4 @@ Optional:
 2. Treat token/API failures as environment limitations, not repo defects.
 3. Keep topics relevant and capped at 20.
 4. Preserve existing project voice/branding in README recommendations.
-5. Archive traffic snapshots regularly due 14-day retention windows.
+5. Archive [traffic snapshots](https://docs.github.com/en/rest/metrics/traffic) during the 14-day reporting window. Use dated daily observations to avoid double-counting overlapping windows. Avoid summing unique visitors across days.

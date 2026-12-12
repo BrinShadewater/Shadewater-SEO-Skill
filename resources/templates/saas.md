@@ -1,4 +1,4 @@
-<!-- Updated: 2026-07-28 -->
+<!-- Updated: 2026-12-12 -->
 # SaaS SEO Strategy Template
 
 ## Industry Characteristics
@@ -95,7 +95,7 @@
 
 ## Comparison & Alternative Pages
 
-Comparison pages are among the highest-converting content types for SaaS, with conversion rates of **4-7%** vs. 0.5-1.8% for standard blog content (35.8% of marketers report comparison content performs "better than ever" per Intergrowth November 2025 survey).
+Compare signups from these pages with your own baseline using the same measurement window. Include [review markup](https://developers.google.com/search/docs/appearance/structured-data/review-snippet) only when you collect eligible reviews directly and show them on the page.
 
 **Recommended page types:**
 - `/{product}-vs-{competitor}` — Direct 1:1 comparison

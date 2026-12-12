@@ -1,4 +1,4 @@
-<!-- Updated: 2026-09-03 -->
+<!-- Updated: 2026-12-12 -->
 # Local Service Business SEO Strategy Template
 
 ## Industry Characteristics
@@ -36,7 +36,9 @@
 
 ## Quality Gates
 
-### Location Page Limits
+### Location page review thresholds
+
+These are editorial safeguards. Check for [doorway abuse](https://developers.google.com/search/docs/essentials/spam-policies) by looking at what each page lets a local visitor do, including pages below these thresholds.
 - ⚠️ **WARNING** at 30+ location pages
 - 🛑 **HARD STOP** at 50+ location pages
 
@@ -103,7 +105,7 @@
 - **Video verification** is now standard — postcard verification has been largely phased out. Prepare for a short video verification process showing the business location or service area.
 - **WhatsApp integration** replaced Google Business Chat (deprecated). Businesses can connect WhatsApp as their primary messaging channel.
 - **Q&A removed from Business Profiles** — Google discontinued the Q&A feature on November 3, 2025, with public removal rolling out from December 3, 2025, replaced by AI-generated contextual answers. Ensure your GBP description, services, and website FAQ are comprehensive, as Google AI draws on them.
-- **Business hours are a top-5 ranking factor** — "Business is open at time of search" ranks #5 among individual local-pack factors in the Whitespark 2026 Local Search Ranking Factors Report; practitioners report rankings slipping in the hour before closing. Keep hours accurate; consider extended hours if feasible.
+- Keep regular and holiday hours accurate. [Google’s local guidance](https://support.google.com/business/answer/7091?hl=en) focuses on relevance, distance and popularity. Avoid assigning an exact rank weight to hours.
 
 ### Service Area Business (SAB) Update (June 2025)
 

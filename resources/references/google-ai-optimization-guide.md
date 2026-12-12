@@ -1,9 +1,10 @@
-<!-- Updated: 2026-07-28 -->
+<!-- Updated: 2026-12-12 -->
 
 # Google Generative AI Search Guidance
 
 Source: https://developers.google.com/search/docs/fundamentals/ai-optimization-guide  
-Provider last updated: 2026-05-15 UTC  
+[Google’s guidance](https://developers.google.com/search/docs/appearance/ai-features) was revised on December 2, 2026. Its guidance on artificial chunking applies even when a third-party audit tool assigns a preferred answer length.
+
 Provider scope: Google Search generative AI features, including AI Overviews and AI Mode.
 
 ## Core Position

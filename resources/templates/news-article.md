@@ -1,4 +1,4 @@
-<!-- Updated: 2026-07-28 -->
+<!-- Updated: 2026-12-12 -->
 # News Article SEO Strategy Template
 
 ## Content Structure & Best Practices
@@ -33,9 +33,9 @@
 - **Trustworthiness**: Clear editorial policies, correction policies, and fact-checking statements available on the site level.
 - **Experience**: "On the ground" reporting or firsthand accounts are highly valued.
 
-## Required Schema Markup
+## News markup
 
-Must use `NewsArticle` schema. Highly recommended to use `Speakable` schema for voice search (smart speakers).
+[NewsArticle](https://developers.google.com/search/docs/appearance/structured-data/article) helps describe a story. Include an accurate byline and publication date. [Speakable](https://developers.google.com/search/docs/appearance/structured-data/speakable) applies only to eligible English-language news on supported US devices.
 
 ```json
 {

@@ -1,4 +1,4 @@
-<!-- Updated: 2026-07-28 -->
+<!-- Updated: 2026-12-12 -->
 # GitHub SEO Weekly Scorecard
 
 Week ending:
@@ -11,6 +11,8 @@ Repository:
 
 ## Traffic
 
+Use non-overlapping weeks within [GitHub’s 14-day window](https://docs.github.com/en/rest/metrics/traffic). Record which UTC dates each column covers. Use unique counts for the selected interval rather than summing daily uniques.
+
 | Metric | Current | Prior | Delta | Notes |
 |--------|---------|-------|-------|-------|
 | Views | | | | |
@@ -18,12 +20,14 @@ Repository:
 | Clones | | | | |
 | Unique cloners | | | | |
 
-## Conversion
+## Adoption proxies
+
+Use new stars and forks in the same window. A ratio cannot identify which visitors took an action.
 
 | Metric | Current | Prior | Delta | Notes |
 |--------|---------|-------|-------|-------|
-| Visitor -> Star rate | | | | |
-| Visitor -> Fork rate | | | | |
+| New stars per visitor | | | | |
+| New forks per visitor | | | | |
 
 ## Trust and Maintenance
 

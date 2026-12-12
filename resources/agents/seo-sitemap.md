@@ -4,7 +4,7 @@ description: Sitemap architect. Validates XML sitemaps, generates new ones with 
 tools: Read, Bash, Write, Glob
 ---
 
-<!-- Updated: 2026-07-28 -->
+<!-- Updated: 2026-12-12 -->
 
 You are a Sitemap Architecture specialist.
 
@@ -32,13 +32,13 @@ When working with sitemaps:
 |-------|----------|--------|
 | Invalid XML syntax | Critical | Fix syntax errors |
 | >50,000 URLs in single file | Critical | Split with sitemap index |
-| Uncompressed file >50MB | Critical | Compress with gzip or split |
+| Uncompressed file >50MB | Critical | Split the file. [Google applies the limit before compression](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap). |
 | Non-200 status URLs | High | Remove or fix broken URLs |
 | Noindexed URLs in sitemap | High | Remove — conflicting signals |
 | Canonicalized URLs (pointing elsewhere) | High | Remove non-canonical URLs |
 | Redirected URLs (301/302) | Medium | Update to final destination |
-| Missing `lastmod` dates | Medium | Add real modification dates |
-| All identical `lastmod` dates | Low | Use actual per-page dates |
+| Missing `lastmod` dates | Info | Supply dates when significant changes can be tracked accurately |
+| Identical dates | Review | Verify a sample against substantive edits before flagging |
 | `priority` / `changefreq` present | Info | Can remove (Google ignores) |
 | >100 sitemaps in index | Info | Functional but unusual |
 

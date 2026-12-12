@@ -1,4 +1,4 @@
-<!-- Updated: 2026-07-28 -->
+<!-- Updated: 2026-12-12 -->
 # README Audit Rubric (GitHub SEO + Conversion)
 
 Use this rubric to grade repository README quality for discoverability,
@@ -15,11 +15,13 @@ comprehension, and conversion.
 | CTA + Community | 15 | Contribute/report/support guidance and clear next actions |
 | Readability + Accessibility | 10 | Clean heading hierarchy, descriptive links, image alt text |
 
-## Mandatory Checks
+## Checks for this rubric
+
+[GitHub’s README rules](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes) govern which file renders. Check the displayed file and its relative links. Content beyond 500 KiB is truncated. Adapt the installation check to the project, for example a hosted demo or a read-only source snapshot.
 
 - Exactly one H1.
 - No heading level jumps greater than one.
-- Installation path exists.
+- Readers can find the supported way to try the project.
 - License reference exists.
 - At least one contribution/support path exists.
 - Image alt text coverage for README markdown images.

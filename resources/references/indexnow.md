@@ -1,4 +1,4 @@
-<!-- Updated: 2026-09-03 -->
+<!-- Updated: 2026-12-12 -->
 
 # IndexNow Reference
 
@@ -30,7 +30,7 @@ Treat IndexNow as optional for:
 
 1. Generate a supported API key.
 2. Host the key file at the site root or configured location.
-3. Submit changed URLs through the IndexNow endpoint.
+3. Group changed URLs by host and submit [at most 10,000 URLs per POST](https://www.indexnow.org/documentation). Check that the key location covers the submitted paths.
 4. Submit only added, updated, or deleted URLs, not every URL on every deployment.
 5. Log submission status and retry transient failures.
 6. Keep XML sitemaps as a separate discovery mechanism.

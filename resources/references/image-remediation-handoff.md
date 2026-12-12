@@ -1,4 +1,4 @@
-<!-- Updated: 2026-07-28 -->
+<!-- Updated: 2026-12-12 -->
 
 # Image Remediation Handoff
 
@@ -25,6 +25,8 @@ python ~/.claude/skills/webp-me-daddy/scripts/webp_me_daddy.py `
   --dry-run `
   --json seo-image-apply-report.json
 ```
+
+Review the `ready` and `manual` lists from [the handoff generator](../../scripts/image_handoff.py) before converting anything. For each asset, check the [purpose of the image](https://www.w3.org/WAI/tutorials/images/decision-tree/) in context. Preserve empty alt text for decorative images. Leave vector assets for manual review.
 
 ## Root Shape
 

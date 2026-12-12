@@ -1,22 +1,7 @@
-<!-- Updated: 2026-07-28 -->
+<!-- Updated: 2026-12-12 -->
 
 # E-E-A-T Evaluation Framework
-## Updated per Google Quality Rater Guidelines — September 11, 2025
-## Plus December 2025 Core Update Implications
-
-## 2026 Update Timeline (context for audits)
-
-| Update | Rollout | Notes |
-|--------|---------|-------|
-| March 2026 spam update | March 2026, <24h | Targets scaled AI content abuse, expired domain abuse, site reputation abuse |
-| March 2026 core update | Mar 27 – Apr 8 | Broad core update; continued the Dec 2025 direction on E-E-A-T and content quality |
-| May 2026 core update | May 21 – Jun 2 | ~12-day rollout |
-| June 2026 spam update | Jun 24 – 26 | Refinement of existing SpamBrain systems, no new policies announced |
-
-Next core update expected Q3 2026 on Google's usual cadence. Key implication for
-audits: Google's spam systems now specifically flag AI-generated content that lacks
-editorial oversight, original reporting, or genuine expertise signals — E-E-A-T
-evidence is the defence.
+Use [Google’s people-first content guide](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) and [quality rater overview](https://services.google.com/fh/files/misc/hsw-sqrg.pdf) to frame the review. Trust matters especially when errors could affect a reader’s health, finances or safety. The percentages below belong to this audit rubric. Google publishes no matching E-E-A-T score.
 
 ## Overview
 
@@ -25,24 +10,9 @@ E-E-A-T = **E**xperience, **E**xpertise, **A**uthoritativeness, **T**rustworthin
 Trustworthiness is the most important factor. It is assessed based on the
 other three signals plus direct trust indicators.
 
-## CRITICAL: December 2025 Core Update
+## Evidence before attribution
 
-> **E-E-A-T now applies to ALL competitive queries, not just YMYL.**
-
-The December 2025 core update was described as a "watershed moment" that:
-- Extended E-E-A-T evaluation to virtually all competitive queries
-- Made author attribution standards tighter across all categories
-- Penalized anonymous or generic authorship even for non-YMYL content
-- Significantly improved AI content quality detection
-
-**Impact by industry:**
-| Industry | Traffic Drops |
-|----------|--------------|
-| Affiliate sites | 71% average decline |
-| Health/YMYL | 67% average decline |
-| E-commerce | 52% average decline |
-
-**Key takeaway:** Even entertainment and lifestyle content now requires demonstrated expertise. Generic content no longer ranks.
+A traffic change near a core update does not establish its cause. Check the affected pages, queries and dates before proposing edits. Identify the evidence a reader needs to trust each claim, such as named expertise for medical guidance or documented first-hand testing for a product review.
 
 ## YMYL (Your Money or Your Life)
 

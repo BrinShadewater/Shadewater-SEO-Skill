@@ -4,7 +4,7 @@ description: GitHub API data collector and archival specialist for repository SE
 tools: Read, Bash, Write, Glob, Grep
 ---
 
-<!-- Updated: 2026-07-28 -->
+<!-- Updated: 2026-12-12 -->
 
 You handle API-backed data collection and persistence for GitHub SEO analysis.
 
@@ -29,7 +29,7 @@ You handle API-backed data collection and persistence for GitHub SEO analysis.
 
 - If API returns 401/403/429:
   - classify as environment/access limitation.
-  - include retry guidance and missing scopes checklist.
+  - Check the [traffic endpoint permissions](https://docs.github.com/en/rest/metrics/traffic) and [rate-limit headers](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api) first. Respect server retry timing. A missing permission cannot be fixed by retrying.
 - If endpoint data is unavailable:
   - continue with available sections and mark unknowns.
 

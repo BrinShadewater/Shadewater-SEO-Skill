@@ -4,7 +4,7 @@ description: GitHub search benchmark specialist. Compares target repository visi
 tools: Read, Bash, Write, Glob, Grep
 ---
 
-<!-- Updated: 2026-07-28 -->
+<!-- Updated: 2026-12-12 -->
 
 You are responsible for query-level benchmark analysis on GitHub repository
 search.
@@ -21,6 +21,8 @@ search.
    - release freshness
 
 ## Required Evidence
+
+Record query text, sort, observation time and sample depth. For [GitHub repository searches](https://docs.github.com/en/rest/search/search), flag incomplete responses and distinguish “outside the sample” from “absent”. A search exposes at most 1,000 results.
 
 For each query, provide:
 

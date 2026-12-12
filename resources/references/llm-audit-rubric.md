@@ -1,4 +1,4 @@
-<!-- Updated: 2026-09-03 -->
+<!-- Updated: 2026-12-12 -->
 
 # LLM Audit Rubric
 
@@ -17,6 +17,8 @@ Define the audit scope before analyzing:
 State scope in the first paragraph of the report.
 
 ## 2) Evidence Standard
+
+Keep a failed fetch separate from a failed page. For example, [the link checker](../../scripts/broken_links.py) reports an external 403 under `blocked`. Confirm it in a browser before recommending removal. Record an unavailable result as unknown.
 
 Base every finding on explicit evidence. For each finding, include:
 - `Finding`: concise issue statement
