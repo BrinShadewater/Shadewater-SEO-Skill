@@ -27,6 +27,7 @@ jobs:
           grep -Fqx "# Shadewater SEO $GITHUB_REF_NAME" RELEASE.md
           git archive --format=zip --prefix="$NAME/" --output="$NAME-$GITHUB_REF_NAME.zip" HEAD
           python -m zipfile -e "$NAME-$GITHUB_REF_NAME.zip" unpacked
+          git show HEAD:README.md | cmp - "unpacked/$NAME/README.md"
           python "unpacked/$NAME/.github/check_package.py"
       - uses: actions/upload-artifact@v4
         with:
