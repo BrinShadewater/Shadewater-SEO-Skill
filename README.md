@@ -28,6 +28,8 @@ The offline demo gives `demo.example` a score of 28. Where do you start? Look ju
 
 ![Sample report for demo.example. The Summary tab recommends adding a clear H1 that describes the page.](docs/images/offline-demo.png)
 
+> The [v0.1.0](https://github.com/BrinShadewater/Shadewater-SEO-Skill/releases/tag/v0.1.0) ZIP generates this report. The screenshot and [Strange Harvest walkthrough](docs/strange-harvest.md) are additions to the online guide.
+
 **Try a report offline.** Download the versioned ZIP under **Assets** on the
 [latest release](https://github.com/BrinShadewater/Shadewater-SEO-Skill/releases/latest).
 Extract it and open a terminal in the folder containing `SKILL.md`. Use Python 3.11+
