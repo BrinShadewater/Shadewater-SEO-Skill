@@ -43,6 +43,14 @@ python examples/run_demo.py --output ../seo-demo
 3. On the page you changed, check that the title is visible. Run `Array.from(document.querySelectorAll('h1'), h => h.innerText.trim())` in the browser console. For this example, expect `["Lunch menu"]`.
 4. Audit the updated page with fresh evidence. Confirm the finding has cleared in the new action plan. Rerunning the demo always recreates the missing heading.
 
+## The streaming link that only the search engine saw
+
+On the Canadian version of my film’s website, Hulu was hiding in the structured
+data. The Watch section had already sent it home. [How I checked Strange Harvest
+in two languages](docs/strange-harvest.md) explains why the validator printed
+the same warning before and after the fix. The live site changed. The warning
+was about something else.
+
 ## 🔍 What it does
 
 - **Website audits** — full-domain or single-page, findings prioritized by impact and effort

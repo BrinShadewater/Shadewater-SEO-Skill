@@ -17,6 +17,9 @@ install.ps1
 scripts/generate_report.py
 scripts/test_seo_skill.py
 examples/run_demo.py
+docs/images/offline-demo.png
+docs/strange-harvest.md
+scripts/validate_schema.py
 """.split()
 SKILLS = {
     "shadewater-seo": "SKILL.md",
